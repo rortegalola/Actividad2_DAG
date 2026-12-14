@@ -1,6 +1,6 @@
 # Actividad 2. Planificación multiobjetivo de rutas de drones
 
-Repositorio: https://github.com/rortegalola/actividad2_DAG
+Repositorio: https://github.com/rortegalola/Actividad2_DAG
 
 Un dron sale del hub central, entrega en N destinos (cada uno una sola vez) y vuelve al hub. El mapa tiene zonas no-fly (polígonos) que no se pueden cruzar y estaciones de recarga. Cada tramo lleva un vector de pesos ⟨distancia, riesgo, consumo de batería⟩ y se buscan las rutas no dominadas para tres objetivos a la vez: distancia total, riesgo acumulado y número de paradas de recarga.
 
@@ -26,7 +26,7 @@ Todo con un solo comando:
 make
 ```
 
-Lanza las pruebas, regenera las instancias, hace el conteo de operaciones, los experimentos (5 réplicas por algoritmo e instancia) y las gráficas. Tarda unos 13 minutos, casi todo por la ramificación y poda, que agota su límite de 30 s en las instancias de 15, 20 y 25 destinos.
+Lanza las pruebas, regenera las instancias, hace el conteo de operaciones, los experimentos (5 réplicas por algoritmo e instancia) y las gráficas. Con el límite por defecto de 30 s tarda unos 13 minutos en un equipo rápido. Los resultados de `resultados/` se obtuvieron en mi PC (Intel Xeon W-2102, Windows 11, Python 3.11.8) con `python experimentos.py resultados 60`, es decir, con un límite de 60 s, y tardaron unos 25 minutos. Sin `make`, los pasos son: `python -m unittest -v tests.test_drones`, `python conteo.py resultados/conteo.csv`, `python experimentos.py resultados 60`, `python graficas.py resultados`, `python convergencia.py instancias/n15.json resultados` y `python temperatura.py resultados`.
 
 Para resolver una sola instancia `.json` con los tres algoritmos:
 
@@ -86,7 +86,6 @@ convergencia.py         convergencia del recocido (instancia de 15 destinos)
 temperatura.py          prueba de la temperatura inicial del recocido
 instancias/             dataset (.json)
 resultados/             CSV, tablas, frentes y gráficas generados
-memoria/                memoria en PDF y DOCX
 ```
 
 ## Metodología resumida
