@@ -1,0 +1,1 @@
+Windows-10-10.0.26100-SP0 | Python 3.11.8 | Intel64 Family 6 Model 85 Stepping 4, GenuineIntel
